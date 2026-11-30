@@ -8,6 +8,14 @@ import (
 	"go.uber.org/zap"
 )
 
+// TestHealthEndpointReturnsOK memastikan GET /health mengembalikan status HTTP 200
+// dan body JSON dengan nilai status ok.
+//
+// Parameters:
+//   - t: konteks testing untuk menjalankan pemeriksaan dan melaporkan kegagalan.
+//
+// Returns:
+//   - Tidak ada.
 func TestHealthEndpointReturnsOK(t *testing.T) {
 	app := New(zap.NewNop())
 

@@ -7,6 +7,14 @@ import (
 	"go.uber.org/zap"
 )
 
+// New membuat aplikasi Fiber dengan middleware pencatatan request menggunakan Zap
+// dan endpoint GET /health yang mengembalikan status kesehatan dalam format JSON.
+//
+// Parameters:
+//   - logger: logger Zap untuk mencatat method, path, status, dan durasi request.
+//
+// Returns:
+//   - *fiber.App: aplikasi Fiber yang telah dikonfigurasi.
 func New(logger *zap.Logger) *fiber.App {
 	app := fiber.New()
 

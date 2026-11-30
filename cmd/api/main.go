@@ -11,6 +11,15 @@ import (
 	"go.uber.org/zap"
 )
 
+// main memuat konfigurasi dan logger, membangun aplikasi Fiber, lalu menjalankan server API.
+// Kegagalan konfigurasi atau inisialisasi logger dicatat melalui logger standar, sedangkan
+// kegagalan server dicatat melalui Zap.
+//
+// Parameters:
+//   - Tidak ada.
+//
+// Returns:
+//   - Tidak ada.
 func main() {
 	cfg, err := config.Load()
 	if err != nil {
