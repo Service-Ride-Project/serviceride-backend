@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+!.env.example
+logs/
+*.log
+bin/
+build/
+dist/
+coverage.out
+coverage.html
