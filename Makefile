@@ -2,7 +2,7 @@ APP_NAME := serviceride-backend
 APP_PATH := ./cmd/api
 BUILD_DIR := ./build
 
-.PHONY: run build test cover vet docker-build docker-run clean
+.PHONY: run build test cover vet docker-build docker-up docker-down docker-logs clean
 
 run:
 	go run $(APP_PATH)
@@ -23,10 +23,16 @@ vet:
 	go vet ./...
 
 docker-build:
-	docker build -t $(APP_NAME):local .
+	docker compose -f compose.yml build
 
-docker-run: docker-build
-	docker run --rm -p 8080:8080 $(APP_NAME):local
+docker-up:
+	docker compose -f compose.yml up -d --build
+
+docker-down:
+	docker compose -f compose.yml down
+
+docker-logs:
+	docker compose -f compose.yml logs -f api
 
 clean:
 	rm -rf $(BUILD_DIR)

@@ -12,5 +12,7 @@ FROM gcr.io/distroless/static-debian13:nonroot
 
 COPY --from=builder /out/api /api
 
+ENV APP_ENV=production PORT=8080
+
 EXPOSE 8080
 ENTRYPOINT ["/api"]
