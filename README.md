@@ -60,3 +60,7 @@ Service menggunakan restart policy `unless-stopped`, sehingga Docker akan menjal
 - `pkg/`: tempat paket yang memang dapat digunakan ulang di luar aplikasi.
 
 File `.env` digunakan untuk konfigurasi lokal atau production dan tidak boleh dimasukkan ke Git maupun image. Production Compose membaca konfigurasi dari file tersebut.
+
+## Kredit
+
+Dikembangkan oleh [RVINTECH](https://rvintech.com/).
